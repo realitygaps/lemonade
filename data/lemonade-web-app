@@ -3,6 +3,7 @@
 set -e
 
 LEMONADE_PORT="${LEMONADE_PORT:-13305}"
+LEMONADE_HOST="${LEMONADE_HOST:-127.0.0.1}"
 
 # Discover the actual port from a running server
 if command -v lemonade &> /dev/null; then
@@ -12,7 +13,7 @@ if command -v lemonade &> /dev/null; then
     fi
 fi
 
-URL="http://localhost:${LEMONADE_PORT}/lemonade"
+URL="http://${LEMONADE_HOST}:${LEMONADE_PORT}/lemonade"
 
 # Prefer chromium based browsers otherwise xdg-open
 if [ "$(echo "${LEMONADE_PREFER_CHROMIUM:-true}" | tr '[:upper:]' '[:lower:]')" = "true" ]; then
